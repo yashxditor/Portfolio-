@@ -57,7 +57,7 @@ h1 span{display:block}
 
 .slider{display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 0 26px}
 .slider::-webkit-scrollbar,.flow::-webkit-scrollbar{display:none}
-.ch{flex:none;display:flex;align-items:center;gap:14px;margin-right:14px;padding:14px 22px 14px 14px;border-radius:24px;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.ch{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;flex:none;display:flex;align-items:center;gap:14px;margin-right:14px;padding:14px 22px 14px 14px;border-radius:24px;white-space:nowrap;user-select:none;-webkit-user-select:none}
 .ch .ava{width:56px;height:56px;box-shadow:0 0 0 2px var(--v)}
 .ch small{display:block;color:var(--muted)}
 
@@ -84,8 +84,9 @@ h1 span{display:block}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 60px}
 
 /* ---- 3D cursor ---- */
-#cur{position:fixed;left:0;top:0;width:46px;height:52px;z-index:20;pointer-events:none;perspective:300px;transition:opacity .3s}
-#cur .spin3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:35% 40%}
+#cur{position:fixed;left:0;top:0;width:60px;height:60px;z-index:20;pointer-events:none;perspective:400px;transition:opacity .3s;will-change:transform}
+#halo{position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,#4fe8ff55,#8b5cff22 45%,transparent 70%)}
+#cur .spin3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
 #cur svg{position:absolute;inset:0;overflow:visible}
 #ring{position:absolute;left:-18px;top:-18px;width:38px;height:38px;border-radius:50%;border:2px solid var(--c);opacity:0}
 #cur.tap #ring{animation:tap 1.2s ease-out infinite}
@@ -136,7 +137,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 60p
 </div></div></section>
 <footer>© 2026 Yash Kalosiya</footer>
 
-<div id="cur" aria-hidden="true"><span id="ring"></span><div class="spin3"></div></div>
+<div id="cur" aria-hidden="true"><span id="halo"></span><span id="ring"></span><div class="spin3"></div></div>
 
 <script>
 /* ========== SIRF YAHAN APNI DETAILS BADLO ========== */
@@ -255,18 +256,28 @@ const parts = PARTS.map(([html,x,y,s,t,v]) => {
 
 /* 3D cursor: scroll ke saath khud features par jata hai */
 const cur = $("#cur"), spin = cur.querySelector(".spin3");
-const arrow = (fill, z, stroke) => `<svg viewBox="0 0 46 52" style="transform:translateZ(${z}px)"><path d="M3 3 L3 41 L13.5 32 L21 48 L30 44 L22.5 29 L37 28 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/></svg>`;
-spin.innerHTML = [-8,-6,-4,-2].map(z => arrow("#5b34d6", z, "#5b34d6")).join("") + arrow("#f4fbff", 0, "#22e4ff");
-let cx = innerWidth * .8, cy = innerHeight * .8, flip = 0, lastY = scrollY, movedAt = 0, hot = null;
+const sword = (z, flat) => {
+  const P = (d, f) => `<path d="${d}" fill="${flat || f}" stroke="${flat || "#dffbff"}" stroke-width="1" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 60 60" style="transform:translateZ(${z}px)">${
+    P("M3 3 L22 8 L40 34 L34 40 Z", "#7ff3ff") +          // blade, ek side
+    P("M3 3 L8 22 L34 40 L40 34 Z", "#2aa8e8") +          // blade, dusri side
+    P("M25 46 Q33 41 37 37 Q41 33 46 25 L49 31 Q43 43 31 49 Z", "#8b5cff") +  // guard
+    P("M39 43 L43 39 L53 49 L49 53 Z", "#2b2160") +       // handle
+    P("M52 47 L57 52 L52 57 L47 52 Z", "#22e4ff")          // gem
+  }</svg>`;
+};
+spin.innerHTML = [-6,-4.5,-3,-1.5].map(z => sword(z, "#3c2a9e")).join("") + sword(0);
+let cx = innerWidth * .8, cy = innerHeight * .8, vx = 0, vy = 0, flip = 0, flipTo = 0, lastY = scrollY, movedAt = 0, hot = null;
 function findTarget() {
   const want = innerHeight * .55;
-  let best = null, dist = 1e9;
+  let best = null, dist = 1e9, keep = 1e9;
   $$("[data-cur], .media button").forEach(el => {
     const r = el.getBoundingClientRect(), y = r.top + r.height / 2, x = r.left + r.width / 2;
     if (y < 60 || y > innerHeight - 40 || x < 0 || x > innerWidth) return;
+    if (el === hot) keep = Math.abs(y - want);
     if (Math.abs(y - want) < dist) { dist = Math.abs(y - want); best = el; }
   });
-  return best;
+  return keep < dist + 110 ? hot : best;
 }
 
 function tick(t) {
@@ -285,17 +296,20 @@ function tick(t) {
   if (el !== hot) { hot?.classList.remove("hot"); hot = el; }
   let tx = innerWidth - 70, ty = innerHeight * .75;
   if (el) { const r = el.getBoundingClientRect(); tx = r.left + r.width * (el === slider ? .5 : .68); ty = r.top + r.height * .6; }
-  const k = 1 - Math.pow(.993, dt);
-  cx += (tx - cx) * k; cy += (ty - cy) * k;
+  // smooth spring: dheere shuru, dheere rukta hai, koi jump nahi
+  const h = (dt || 16) / 1000, W = 5.5;
+  vx += ((tx - cx) * W * W - 2 * W * vx) * h; cx += vx * h;
+  vy += ((ty - cy) * W * W - 2 * W * vy) * h; cy += vy * h;
   // scroll karte waqt flip, rukne par seedha
-  if (t - movedAt < 120) flip += dy * .9;
-  else flip += (Math.round(flip / 360) * 360 - flip) * k;
+  if (t - movedAt < 160) flipTo += Math.max(-25, Math.min(25, dy * .6));
+  else flipTo = Math.round(flipTo / 360) * 360;
+  flip += (flipTo - flip) * (1 - Math.exp(-h * 6));
   const arrived = Math.hypot(tx - cx, ty - cy) < 8 && t - movedAt > 250 && !!el;
   cur.classList.toggle("tap", arrived);
   el?.classList.toggle("hot", arrived);
-  const bob = arrived ? Math.sin(t / 220) * 4 : 0;
+  const bob = Math.sin(t / 420) * 3;
   cur.style.transform = `translate3d(${cx}px,${cy + bob}px,0)`;
-  spin.style.transform = `rotateX(${14 + Math.sin(t / 700) * 8}deg) rotateY(${flip - 22}deg)`;
+  spin.style.transform = `rotateX(${14 + Math.sin(t / 700) * 8}deg) rotateY(${flip - 18}deg)`;
   const pr = playing?.el.getBoundingClientRect();
   cur.style.opacity = pr && pr.bottom > 0 && pr.top < innerHeight ? 0 : 1;
   requestAnimationFrame(tick);
