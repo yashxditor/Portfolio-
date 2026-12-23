@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yash Kalosiya | Video Editor</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--c:#ff4655;--v:#b3121f;--text:#f1eeee;--muted:#948b8c;--grad:linear-gradient(110deg,var(--c),var(--v))}
+:root{--c:#f0a3a6;--v:#c9787f;--text:#f4eeec;--muted:#a89d9c;--grad:linear-gradient(110deg,var(--c),var(--v))}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:#040303}
 body{color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 85% 8%,#ff20301a,transparent 38%),radial-gradient(circle at 8% 60%,#8a0a1420,transparent 42%),#040303}
 
 /* ---- 3D PC parts ---- */
@@ -20,7 +20,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 .obj{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;animation:turn var(--t) ease-in-out infinite alternate}
 @keyframes turn{from{transform:translateY(-14px) rotateX(18deg) rotateY(-38deg) rotateZ(-8deg)}to{transform:translateY(16px) rotateX(-12deg) rotateY(36deg) rotateZ(7deg)}}
 .f{position:absolute;left:50%;top:50%;border:1px solid #ff46552e;background:linear-gradient(135deg,#1a1717,#070606)}
-.face{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2 + .5px));display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ff465555;border-radius:8px;background:linear-gradient(135deg,#221d1e,#080707 60%,#160f10);font:800 10px "Chakra Petch",sans-serif;letter-spacing:.06em;text-align:center}
+.face{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2 + .5px));display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ff465555;border-radius:8px;background:linear-gradient(135deg,#221d1e,#080707 60%,#160f10);font:800 10px Outfit,sans-serif;letter-spacing:.06em;text-align:center}
 .fan{width:42px;height:42px;border-radius:50%;background:repeating-conic-gradient(#4a3f41 0 18deg,#0c0a0a 18deg 40deg);border:2px solid var(--c);box-shadow:0 0 10px var(--c);animation:spin .9s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .face b{position:absolute;left:8px;bottom:2px;text-shadow:0 0 8px var(--c)}
@@ -31,14 +31,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 .glass{background:linear-gradient(145deg,#ffffff17,#ffffff03 45%,#ffffff0a);border:1px solid #ffffff22;backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);box-shadow:inset 0 1px 1px #ffffff45,inset 0 -1px 1px #ffffff14,0 20px 50px #0008}
 .wrap{max-width:900px;margin:auto;padding:0 18px}
 section{padding:56px 0;scroll-margin-top:20px}
-.num{font:600 12px "Chakra Petch",sans-serif;color:var(--c);letter-spacing:.3em}
+.num{font:600 12px Outfit,sans-serif;color:var(--c);letter-spacing:.3em}
 h2{font-size:clamp(28px,8vw,44px);margin:6px 0}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);margin-bottom:22px}
 .ava{width:40px;height:40px;border-radius:50%;background:center/cover var(--grad);flex:none}
 
 header{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:864px;width:calc(100% - 28px);padding:8px 14px 8px 8px;border-radius:40px}
-header b{margin-right:auto;font-family:"Chakra Petch",sans-serif;font-size:14px}
+header b{margin-right:auto;font-family:Outfit,sans-serif;font-size:14px}
 header small{font-size:12px;color:var(--muted)}
 header small::before{content:"● ";color:#ff4655}
 .hero{padding-top:34px}
@@ -52,7 +52,7 @@ h1 span{display:block}
 .btn.main{background:var(--grad);color:#040303}
 .stats{display:flex;margin-top:26px;border-top:1px solid #ffffff1f;padding-top:16px}
 .stats div{flex:1}
-.stats strong{display:block;font:800 22px "Chakra Petch",sans-serif}
+.stats strong{display:block;font:800 22px Outfit,sans-serif}
 .stats span{font-size:11px;color:var(--muted)}
 
 .slider{display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 0 26px}
@@ -75,7 +75,7 @@ h1 span{display:block}
 .flow .card{flex:0 0 100%;max-width:460px;scroll-snap-align:center;transition:opacity .2s;will-change:transform}
 .nav{display:flex;justify-content:center;align-items:center;gap:16px}
 .nav button{width:44px;height:44px;border-radius:50%;color:var(--text);font-size:18px;cursor:pointer}
-.nav span{font:600 13px "Chakra Petch",sans-serif;color:var(--muted);min-width:50px;text-align:center}
+.nav span{font:600 13px Outfit,sans-serif;color:var(--muted);min-width:50px;text-align:center}
 
 .box{border-radius:32px;padding:30px 22px}
 .box p{color:var(--muted);margin:12px 0}
@@ -104,22 +104,60 @@ header,#introList .glass{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(
 .media{border-radius:3px}
 .tilt{will-change:transform}
 .pfp{border-radius:8px;box-shadow:0 0 0 1px var(--c),8px 8px 0 #000,9px 9px 0 #ff465555}
-.rec{position:absolute;right:16px;top:16px;font:600 12px "Chakra Petch",monospace;color:var(--muted);letter-spacing:.15em;text-align:right}
+.rec{position:absolute;right:16px;top:16px;font:600 12px Outfit,monospace;color:var(--muted);letter-spacing:.15em;text-align:right}
 .rec b{color:var(--c);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
 h1 span{text-shadow:1px 1px 0 #7d0d17,2px 2px 0 #66090f,3px 3px 0 #4f070c,4px 4px 0 #380508,5px 5px 0 #220305,8px 10px 18px #000}
 h1 span.grad{text-shadow:none;filter:drop-shadow(3px 3px 0 #3a0509)}
-.btn{border-radius:4px;font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 5px 0 #000,0 6px 0 #ff465544;transition:translate .12s,box-shadow .12s}
+.btn{border-radius:4px;font-family:Outfit,sans-serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 5px 0 #000,0 6px 0 #ff465544;transition:translate .12s,box-shadow .12s}
 .btn.main{background:linear-gradient(180deg,#ff5563,#c51624);color:#fff;box-shadow:0 5px 0 #4a060c}
 .btn:active{translate:0 4px;box-shadow:0 1px 0 #4a060c}
 .tags span,.nav button,.media button i{border-radius:4px}
-.spec{font:600 13px "Chakra Petch",monospace;margin-top:18px;border-left:2px solid var(--c);padding-left:12px;color:var(--muted)}
+.spec{font:600 13px Outfit,monospace;margin-top:18px;border-left:2px solid var(--c);padding-left:12px;color:var(--muted)}
 .spec i{font-style:normal;color:var(--text)}
 #timeline{position:fixed;left:0;right:0;bottom:0;height:26px;z-index:15;background:#070505 repeating-linear-gradient(90deg,#ffffff2e 0 1px,transparent 1px 12px) 0 0/100% 7px no-repeat;border-top:1px solid #ffffff1a;pointer-events:none}
 #timeline::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:8px;background:repeating-linear-gradient(90deg,#ff46554d 0 70px,transparent 70px 73px,#ffffff22 73px 120px,transparent 120px 123px)}
 #head{position:absolute;top:-1px;bottom:0;width:2px;margin-left:-1px;background:var(--c);box-shadow:0 0 8px var(--c)}
 footer{padding-bottom:76px}
 section{overflow-x:clip}
+
+/* ---- soft + cozy ---- */
+html{background:#0b0809}
+body::before{background:radial-gradient(circle at 85% 6%,#e8767c22,transparent 45%),radial-gradient(circle at 5% 45%,#d9968018,transparent 48%),radial-gradient(circle at 70% 95%,#c9606a1c,transparent 45%),#0b0809}
+body::after{display:none}
+h1,h2{text-transform:none;letter-spacing:-.01em}
+.glass,header,#introList .glass{background:linear-gradient(160deg,#ffffff12,#ffffff06);border:1px solid #ffffff14}
+header{border-radius:40px}
+.hud,.box{border-radius:36px}
+#works .card,#introList .card{border-radius:30px}
+.ch,.stats div{border-radius:26px}
+.media{border-radius:22px}
+.hud,.box,#works .card,#introList .card{box-shadow:inset 0 1px 0 #ffffff1a,0 0 45px #f0a3a616,0 24px 50px #0007}
+.hud::before,.box::before,#works .card::before,#introList .card::before{display:none}
+.pfp{border-radius:50%;box-shadow:0 0 0 4px #ffffff10,0 0 34px #f0a3a655}
+.ch .ava{box-shadow:0 0 0 2px #f0a3a680,0 0 16px #f0a3a640}
+h1 span{text-shadow:0 2px 0 #3a2a2b,0 4px 0 #261b1c,0 10px 24px #000a}
+h1 span.grad{filter:drop-shadow(0 0 18px #f0a3a655)}
+.grad{background:linear-gradient(110deg,#ffd9cf,#f0a3a6);-webkit-background-clip:text;background-clip:text}
+.btn{border-radius:40px;text-transform:none;letter-spacing:0;box-shadow:0 4px 14px #0006}
+.btn.main{background:linear-gradient(135deg,#f8c3bb,#e89398);color:#2a1315;box-shadow:0 0 26px #f0a3a650}
+.btn:active{translate:0 2px;box-shadow:0 0 14px #f0a3a640}
+.tags span{border-radius:30px}
+.nav button,.media button i{border-radius:50%}
+.spec{font:500 14px Outfit,sans-serif;border:0;padding:14px 18px;border-radius:22px;background:#ffffff08;line-height:2}
+.num{letter-spacing:.2em}
+.rec{right:24px;top:28px}
+.rec b{color:#f0a3a6;animation-duration:2.4s}
+.part{opacity:.42}
+.rgb{background:linear-gradient(90deg,#7d5257,#f0a3a6,#7d5257);box-shadow:0 0 14px #f0a3a666}
+.fan{border-color:#c9878c;box-shadow:0 0 10px #f0a3a655;animation-duration:2.4s}
+.face{border-color:#f0a3a62e;border-radius:14px}
+.face b{text-shadow:0 0 8px #f0a3a6}
+#timeline{left:14px;right:14px;bottom:10px;height:12px;border:0;border-radius:20px;background:#ffffff0d}
+#timeline::after{display:none}
+#head{top:2px;bottom:2px;width:36px;margin-left:-18px;border-radius:20px;background:#f0a3a6;box-shadow:0 0 14px #f0a3a6}
+#halo{background:radial-gradient(circle,#f0a3a645,transparent 68%)}
+#ring{border-color:#f0a3a6}
 </style>
 </head>
 <body>
@@ -131,9 +169,9 @@ section{overflow-x:clip}
   <div class="rec"><b>●</b> REC<br><span id="tc">00:00:00</span></div>
   <div class="pfp me"></div>
   <h1><span>Yash</span><span class="grad">Edits.</span></h1>
-  <p>Gamer at heart, editor by craft. Glitch, punch and pace in every cut.</p>
+  <p>Gaming, IRL and entertainment edits, shaped to fit every creator.</p>
   <div class="btns"><a class="btn main" data-cur href="#work">Watch my work</a><a class="btn glass dm" target="_blank" rel="noopener">Message me</a></div>
-  <div class="spec">MODE: <i>Gaming edits</i><br>STYLE: <i>Glitch / GTA energy</i><br>LOADOUT: <i>Intros, FX, captions</i></div>
+  <div class="spec">MODE: <i>Gaming · IRL · Entertainment</i><br>STYLE: <i>Versatile</i><br>LOADOUT: <i>Intros, FX, captions</i></div>
   <div class="stats" id="stats"></div>
 </div></div></section>
 
@@ -156,7 +194,7 @@ section{overflow-x:clip}
 <section id="about"><div class="wrap"><div class="box glass">
   <span class="num">04 / ABOUT</span><h2>About <span class="grad">me</span></h2>
   <p>I'm Yash Kalosiya, a video editor who turns raw footage into videos people enjoy watching.</p>
-  <div class="tags"><span>Gaming edits</span><span>Intros</span><span>Glitch FX</span><span>Sound design</span></div>
+  <div class="tags"><span>Gaming</span><span>IRL</span><span>Entertainment</span><span>Intros</span><span>Glitch FX</span><span>Sound design</span></div>
 </div></div></section>
 
 <section id="contact"><div class="wrap"><div class="box glass">
@@ -291,10 +329,10 @@ const sword = (z, flat) => {
   return `<svg viewBox="0 0 60 60" style="transform:translateZ(${z}px)">${
     P("M3 3 L22 8 L40 34 L34 40 Z", "#f4f1f2") +
     P("M3 3 L8 22 L34 40 L40 34 Z", "#9d979a") +
-    P("M25 46 Q33 41 37 37 Q41 33 46 25 L49 31 Q43 43 31 49 Z", "#d11a29") +
+    P("M25 46 Q33 41 37 37 Q41 33 46 25 L49 31 Q43 43 31 49 Z", "#e89398") +
     P("M39 43 L43 39 L53 49 L49 53 Z", "#171213") +
-    P("M52 47 L57 52 L52 57 L47 52 Z", "#ff4655")
-  }${flat ? "" : '<path d="M6 6 L37 37" stroke="#ff4655" stroke-width="1.6"/>'}</svg>`;
+    P("M52 47 L57 52 L52 57 L47 52 Z", "#f8c3bb")
+  }${flat ? "" : '<path d="M6 6 L37 37" stroke="#f8c3bb" stroke-width="1.6"/>'}</svg>`;
 };
 spin.innerHTML = [-7,-5.8,-4.6,-3.4,-2.2,-1.1].map(z => sword(z, "#000")).join("") + sword(0) + sword(-8.1);
 const WAY = [".hero .btn.main", "#channels", "#works .media", "#next", "#about .tags", "#contact .btn.main"];
