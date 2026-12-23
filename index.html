@@ -4,55 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yash Kalosiya | Video Editor</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--c:#22e4ff;--v:#8b5cff;--text:#f2f3ff;--muted:#989bb8;--grad:linear-gradient(110deg,var(--c),var(--v))}
+:root{--c:#ff4655;--v:#b3121f;--text:#f1eeee;--muted:#948b8c;--grad:linear-gradient(110deg,var(--c),var(--v))}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;background:#020204}
+html{scroll-behavior:smooth;background:#040303}
 body{color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 85% 8%,#22e4ff1c,transparent 38%),radial-gradient(circle at 8% 60%,#8b5cff24,transparent 42%),#020204}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 85% 8%,#ff20301a,transparent 38%),radial-gradient(circle at 8% 60%,#8a0a1420,transparent 42%),#040303}
 
 /* ---- 3D PC parts ---- */
 #rig{position:fixed;inset:0;z-index:-1;overflow:hidden;perspective:800px;pointer-events:none}
 .part{position:absolute;transform-style:preserve-3d;opacity:.72}
 .obj{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;animation:turn var(--t) ease-in-out infinite alternate}
 @keyframes turn{from{transform:translateY(-14px) rotateX(18deg) rotateY(-38deg) rotateZ(-8deg)}to{transform:translateY(16px) rotateX(-12deg) rotateY(36deg) rotateZ(7deg)}}
-.f{position:absolute;left:50%;top:50%;border:1px solid #6f78b066;background:linear-gradient(135deg,#23253a,#090a12)}
-.face{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2 + .5px));display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #9aa4ff77;border-radius:8px;background:linear-gradient(135deg,#2b2e47,#0b0c16 60%,#1a1c2e);font:800 10px Sora,sans-serif;letter-spacing:.06em;text-align:center}
-.fan{width:42px;height:42px;border-radius:50%;background:repeating-conic-gradient(#555b86 0 18deg,#10111c 18deg 40deg);border:2px solid var(--c);box-shadow:0 0 10px var(--c);animation:spin .9s linear infinite}
+.f{position:absolute;left:50%;top:50%;border:1px solid #ff46552e;background:linear-gradient(135deg,#1a1717,#070606)}
+.face{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2 + .5px));display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ff465555;border-radius:8px;background:linear-gradient(135deg,#221d1e,#080707 60%,#160f10);font:800 10px "Chakra Petch",sans-serif;letter-spacing:.06em;text-align:center}
+.fan{width:42px;height:42px;border-radius:50%;background:repeating-conic-gradient(#4a3f41 0 18deg,#0c0a0a 18deg 40deg);border:2px solid var(--c);box-shadow:0 0 10px var(--c);animation:spin .9s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .face b{position:absolute;left:8px;bottom:2px;text-shadow:0 0 8px var(--c)}
-.rgb{position:absolute;left:4px;right:4px;top:3px;height:6px;border-radius:4px;background:linear-gradient(90deg,#ff3bd4,var(--v),var(--c),#4dffa1);box-shadow:0 0 12px var(--v)}
-.chipface{flex-direction:column;border:4px double #c9b26b}
+.rgb{position:absolute;left:4px;right:4px;top:3px;height:6px;border-radius:4px;background:linear-gradient(90deg,#3a0509,var(--c),#3a0509);box-shadow:0 0 12px var(--v)}
+.chipface{flex-direction:column;border:4px double #6d5558}
 
 /* ---- glass ---- */
 .glass{background:linear-gradient(145deg,#ffffff17,#ffffff03 45%,#ffffff0a);border:1px solid #ffffff22;backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);box-shadow:inset 0 1px 1px #ffffff45,inset 0 -1px 1px #ffffff14,0 20px 50px #0008}
 .wrap{max-width:900px;margin:auto;padding:0 18px}
 section{padding:56px 0;scroll-margin-top:20px}
-.num{font:600 12px Sora,sans-serif;color:var(--c);letter-spacing:.3em}
+.num{font:600 12px "Chakra Petch",sans-serif;color:var(--c);letter-spacing:.3em}
 h2{font-size:clamp(28px,8vw,44px);margin:6px 0}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);margin-bottom:22px}
 .ava{width:40px;height:40px;border-radius:50%;background:center/cover var(--grad);flex:none}
 
 header{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:864px;width:calc(100% - 28px);padding:8px 14px 8px 8px;border-radius:40px}
-header b{margin-right:auto;font-family:Sora,sans-serif;font-size:14px}
+header b{margin-right:auto;font-family:"Chakra Petch",sans-serif;font-size:14px}
 header small{font-size:12px;color:var(--muted)}
-header small::before{content:"● ";color:#3dff9b}
+header small::before{content:"● ";color:#ff4655}
 .hero{padding-top:34px}
 .hud{position:relative;border-radius:34px;padding:30px 22px;text-align:left}
-.pfp{width:96px;height:96px;border-radius:28px;background:center/cover var(--grad);box-shadow:0 0 0 2px var(--c),0 0 34px #22e4ff66;margin-bottom:22px}
+.pfp{width:96px;height:96px;border-radius:28px;background:center/cover var(--grad);box-shadow:0 0 0 2px var(--c),0 0 34px #ff465540;margin-bottom:22px}
 h1{font-size:clamp(46px,15vw,96px);font-weight:800;text-transform:uppercase;line-height:.95}
 h1 span{display:block}
 .hero p{color:var(--muted);margin:16px 0 22px;max-width:420px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{padding:12px 22px;border-radius:30px;font-weight:600;font-size:15px}
-.btn.main{background:var(--grad);color:#020204}
+.btn.main{background:var(--grad);color:#040303}
 .stats{display:flex;margin-top:26px;border-top:1px solid #ffffff1f;padding-top:16px}
 .stats div{flex:1}
-.stats strong{display:block;font:800 22px Sora,sans-serif}
+.stats strong{display:block;font:800 22px "Chakra Petch",sans-serif}
 .stats span{font-size:11px;color:var(--muted)}
 
 .slider{display:flex;overflow-x:auto;scrollbar-width:none;padding:6px 0 26px}
@@ -75,7 +75,7 @@ h1 span{display:block}
 .flow .card{flex:0 0 100%;max-width:460px;scroll-snap-align:center;transition:opacity .2s;will-change:transform}
 .nav{display:flex;justify-content:center;align-items:center;gap:16px}
 .nav button{width:44px;height:44px;border-radius:50%;color:var(--text);font-size:18px;cursor:pointer}
-.nav span{font:600 13px Sora,sans-serif;color:var(--muted);min-width:50px;text-align:center}
+.nav span{font:600 13px "Chakra Petch",sans-serif;color:var(--muted);min-width:50px;text-align:center}
 
 .box{border-radius:32px;padding:30px 22px}
 .box p{color:var(--muted);margin:12px 0}
@@ -85,14 +85,41 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 60p
 
 /* ---- 3D cursor ---- */
 #cur{position:fixed;left:0;top:0;width:60px;height:60px;z-index:20;pointer-events:none;perspective:400px;transition:opacity .3s;will-change:transform}
-#halo{position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,#4fe8ff55,#8b5cff22 45%,transparent 70%)}
+#halo{position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,#ff46553a,#b3121f18 45%,transparent 70%)}
 #cur .spin3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
 #cur svg{position:absolute;inset:0;overflow:visible}
 #ring{position:absolute;left:-18px;top:-18px;width:38px;height:38px;border-radius:50%;border:2px solid var(--c);opacity:0}
 #cur.tap #ring{animation:tap 1.2s ease-out infinite}
 @keyframes tap{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
-.hot{filter:drop-shadow(0 0 12px #22e4ffaa)}
 @media (prefers-reduced-motion:reduce){.obj,.fan{animation:none}#cur{display:none}html{scroll-behavior:auto}}
+
+/* ---- high-tech HUD ---- */
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px)}
+h1,h2{text-transform:uppercase}
+.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(150deg,#1c1718e6,#0a0808d9 55%,#140c0de6);border:1px solid #ffffff17;box-shadow:inset 0 1px 0 #ffffff1f}
+header,#introList .glass{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(150deg,#ffffff14,#ffffff05)}
+.hud,.box,#works .card,#introList .card,.ch,header,.stats div{border-radius:6px}
+.hud,.box,#works .card,#introList .card{position:relative;box-shadow:inset 0 1px 0 #ffffff1f,0 6px 0 #000,0 7px 0 #ff465533,0 30px 50px #000c}
+.hud::before,.box::before,#works .card::before,#introList .card::before{content:"";position:absolute;inset:-1px;pointer-events:none;--l:linear-gradient(var(--c),var(--c));background:var(--l) 0 0/22px 2px,var(--l) 0 0/2px 22px,var(--l) 100% 0/22px 2px,var(--l) 100% 0/2px 22px,var(--l) 0 100%/22px 2px,var(--l) 0 100%/2px 22px,var(--l) 100% 100%/22px 2px,var(--l) 100% 100%/2px 22px;background-repeat:no-repeat}
+.media{border-radius:3px}
+.tilt{will-change:transform}
+.pfp{border-radius:8px;box-shadow:0 0 0 1px var(--c),8px 8px 0 #000,9px 9px 0 #ff465555}
+.rec{position:absolute;right:16px;top:16px;font:600 12px "Chakra Petch",monospace;color:var(--muted);letter-spacing:.15em;text-align:right}
+.rec b{color:var(--c);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+h1 span{text-shadow:1px 1px 0 #7d0d17,2px 2px 0 #66090f,3px 3px 0 #4f070c,4px 4px 0 #380508,5px 5px 0 #220305,8px 10px 18px #000}
+h1 span.grad{text-shadow:none;filter:drop-shadow(3px 3px 0 #3a0509)}
+.btn{border-radius:4px;font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 5px 0 #000,0 6px 0 #ff465544;transition:translate .12s,box-shadow .12s}
+.btn.main{background:linear-gradient(180deg,#ff5563,#c51624);color:#fff;box-shadow:0 5px 0 #4a060c}
+.btn:active{translate:0 4px;box-shadow:0 1px 0 #4a060c}
+.tags span,.nav button,.media button i{border-radius:4px}
+.spec{font:600 13px "Chakra Petch",monospace;margin-top:18px;border-left:2px solid var(--c);padding-left:12px;color:var(--muted)}
+.spec i{font-style:normal;color:var(--text)}
+#timeline{position:fixed;left:0;right:0;bottom:0;height:26px;z-index:15;background:#070505 repeating-linear-gradient(90deg,#ffffff2e 0 1px,transparent 1px 12px) 0 0/100% 7px no-repeat;border-top:1px solid #ffffff1a;pointer-events:none}
+#timeline::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:8px;background:repeating-linear-gradient(90deg,#ff46554d 0 70px,transparent 70px 73px,#ffffff22 73px 120px,transparent 120px 123px)}
+#head{position:absolute;top:-1px;bottom:0;width:2px;margin-left:-1px;background:var(--c);box-shadow:0 0 8px var(--c)}
+footer{padding-bottom:76px}
+section{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -101,10 +128,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 60p
 <header class="glass"><span class="ava me"></span><b>Yash Kalosiya</b><small>Open for work</small></header>
 
 <section class="hero"><div class="wrap"><div class="hud glass">
+  <div class="rec"><b>●</b> REC<br><span id="tc">00:00:00</span></div>
   <div class="pfp me"></div>
   <h1><span>Yash</span><span class="grad">Edits.</span></h1>
-  <p>Gaming edits and intros with glitch, punch and pace.</p>
+  <p>Gamer at heart, editor by craft. Glitch, punch and pace in every cut.</p>
   <div class="btns"><a class="btn main" data-cur href="#work">Watch my work</a><a class="btn glass dm" target="_blank" rel="noopener">Message me</a></div>
+  <div class="spec">MODE: <i>Gaming edits</i><br>STYLE: <i>Glitch / GTA energy</i><br>LOADOUT: <i>Intros, FX, captions</i></div>
   <div class="stats" id="stats"></div>
 </div></div></section>
 
@@ -137,6 +166,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 60p
 </div></div></section>
 <footer>© 2026 Yash Kalosiya</footer>
 
+<div id="timeline" aria-hidden="true"><span id="head"></span></div>
 <div id="cur" aria-hidden="true"><span id="halo"></span><span id="ring"></span><div class="spin3"></div></div>
 
 <script>
@@ -257,59 +287,73 @@ const parts = PARTS.map(([html,x,y,s,t,v]) => {
 /* 3D cursor: scroll ke saath khud features par jata hai */
 const cur = $("#cur"), spin = cur.querySelector(".spin3");
 const sword = (z, flat) => {
-  const P = (d, f) => `<path d="${d}" fill="${flat || f}" stroke="${flat || "#dffbff"}" stroke-width="1" stroke-linejoin="round"/>`;
+  const P = (d, f) => `<path d="${d}" fill="${flat || f}" stroke="${flat ? "#2a0508" : "#fff"}" stroke-width=".8" stroke-linejoin="round"/>`;
   return `<svg viewBox="0 0 60 60" style="transform:translateZ(${z}px)">${
-    P("M3 3 L22 8 L40 34 L34 40 Z", "#7ff3ff") +          // blade, ek side
-    P("M3 3 L8 22 L34 40 L40 34 Z", "#2aa8e8") +          // blade, dusri side
-    P("M25 46 Q33 41 37 37 Q41 33 46 25 L49 31 Q43 43 31 49 Z", "#8b5cff") +  // guard
-    P("M39 43 L43 39 L53 49 L49 53 Z", "#2b2160") +       // handle
-    P("M52 47 L57 52 L52 57 L47 52 Z", "#22e4ff")          // gem
-  }</svg>`;
+    P("M3 3 L22 8 L40 34 L34 40 Z", "#f4f1f2") +
+    P("M3 3 L8 22 L34 40 L40 34 Z", "#9d979a") +
+    P("M25 46 Q33 41 37 37 Q41 33 46 25 L49 31 Q43 43 31 49 Z", "#d11a29") +
+    P("M39 43 L43 39 L53 49 L49 53 Z", "#171213") +
+    P("M52 47 L57 52 L52 57 L47 52 Z", "#ff4655")
+  }${flat ? "" : '<path d="M6 6 L37 37" stroke="#ff4655" stroke-width="1.6"/>'}</svg>`;
 };
-spin.innerHTML = [-6,-4.5,-3,-1.5].map(z => sword(z, "#3c2a9e")).join("") + sword(0);
-let cx = innerWidth * .8, cy = innerHeight * .8, vx = 0, vy = 0, flip = 0, flipTo = 0, lastY = scrollY, movedAt = 0, hot = null;
-function findTarget() {
-  const want = innerHeight * .55;
-  let best = null, dist = 1e9, keep = 1e9;
-  $$("[data-cur], .media button").forEach(el => {
-    const r = el.getBoundingClientRect(), y = r.top + r.height / 2, x = r.left + r.width / 2;
-    if (y < 60 || y > innerHeight - 40 || x < 0 || x > innerWidth) return;
-    if (el === hot) keep = Math.abs(y - want);
-    if (Math.abs(y - want) < dist) { dist = Math.abs(y - want); best = el; }
+spin.innerHTML = [-7,-5.8,-4.6,-3.4,-2.2,-1.1].map(z => sword(z, "#000")).join("") + sword(0) + sword(-8.1);
+const WAY = [".hero .btn.main", "#channels", "#works .media", "#next", "#about .tags", "#contact .btn.main"];
+let points = [], tilts = [], cx = null, cy = 0, flip = 0, lastY = -1, movedAt = 0, maxY = 1;
+function layout() {
+  points = WAY.map(q => {
+    const el = $(q); let x = 0, y = 0;
+    for (let n = el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    x += el.offsetWidth * (q === "#channels" ? .5 : .7); y += el.offsetHeight * .6;
+    return {x: Math.min(x, innerWidth - 55), y, at: y};
   });
-  return keep < dist + 110 ? hot : best;
+  tilts = $$(".tilt").map(el => ({el, mid: el.offsetParent ? el.getBoundingClientRect().top + scrollY + el.offsetHeight / 2 : 0}));
+  maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  points.forEach(pt => pt.at = Math.min(pt.y, maxY + innerHeight * .56));
 }
+$$(".hud, .box, #works .card").forEach(el => el.classList.add("tilt"));
+layout(); addEventListener("resize", layout); addEventListener("load", layout); document.fonts?.ready.then(layout);
 
 function tick(t) {
-  const dt = Math.min(t - prevT, 50); prevT = t;
+  const dt = Math.min(t - prevT, 50) || 16; prevT = t;
   if (!calm && !held && t - last > 900) { pos = wrap(pos + dt * .04); slider.scrollLeft = pos; }
 
-  const sy = scrollY, dy = sy - lastY; lastY = sy;
-  if (Math.abs(dy) > .5) movedAt = t;
+  const sy = scrollY;
+  if (Math.abs(sy - lastY) > .5) movedAt = t;
+  lastY = sy;
   const range = innerHeight + 200;
   parts.forEach(p => {
     const y = ((p.y / 100 * innerHeight - (calm ? 0 : sy * p.v) + 150) % range + range) % range - 150;
     p.el.style.transform = `translate3d(0,${y}px,0) scale(${p.s})`;
   });
 
-  const el = findTarget();
-  if (el !== hot) { hot?.classList.remove("hot"); hot = el; }
-  let tx = innerWidth - 70, ty = innerHeight * .75;
-  if (el) { const r = el.getBoundingClientRect(); tx = r.left + r.width * (el === slider ? .5 : .68); ty = r.top + r.height * .6; }
-  // smooth spring: dheere shuru, dheere rukta hai, koi jump nahi
-  const h = (dt || 16) / 1000, W = 5.5;
-  vx += ((tx - cx) * W * W - 2 * W * vx) * h; cx += vx * h;
-  vy += ((ty - cy) * W * W - 2 * W * vy) * h; cy += vy * h;
-  // scroll karte waqt flip, rukne par seedha
-  if (t - movedAt < 160) flipTo += Math.max(-25, Math.min(25, dy * .6));
-  else flipTo = Math.round(flipTo / 360) * 360;
-  flip += (flipTo - flip) * (1 - Math.exp(-h * 6));
-  const arrived = Math.hypot(tx - cx, ty - cy) < 8 && t - movedAt > 250 && !!el;
+  // 3D panels
+  if (!calm) tilts.forEach(({el, mid}) => {
+    let d = (mid - sy - innerHeight / 2) / innerHeight;
+    d = Math.sign(d) * Math.max(0, Math.min(1, Math.abs(d)) - .18);
+    el.style.transform = `perspective(900px) rotateX(${-d * 22}deg)`;
+  });
+
+  $("#head").style.left = 2 + Math.min(1, sy / maxY) * 96 + "%";
+  const f = Math.floor(sy / maxY * 900), two = n => String(n).padStart(2, "0");
+  $("#tc").textContent = `00:${two(Math.floor(f / 30))}:${two(f % 30)}`;
+
+  // cursor: do features ke beech smooth curve par
+  const a = sy + innerHeight * .56;
+  let i = 0;
+  while (i < points.length - 2 && a > points[i + 1].at) i++;
+  const A = points[i], B = points[i + 1];
+  const u = Math.max(0, Math.min(1, (a - A.at) / Math.max(1, B.at - A.at)));
+  const e = u * u * (3 - 2 * u);
+  const tx = A.x + (B.x - A.x) * e + Math.sin(u * Math.PI) * (i % 2 ? -50 : 50);
+  const ty = Math.max(70, Math.min(innerHeight - 100, A.y + (B.y - A.y) * e - sy));
+  if (cx === null) { cx = tx; cy = ty; }
+  const k = 1 - Math.exp(-dt / 180);
+  cx += (tx - cx) * k; cy += (ty - cy) * k;
+  flip += ((i + e) * 360 - flip) * k;          // har feature tak ek poora flip
+  const arrived = (u < .06 || u > .94) && t - movedAt > 350;
   cur.classList.toggle("tap", arrived);
-  el?.classList.toggle("hot", arrived);
-  const bob = Math.sin(t / 420) * 3;
-  cur.style.transform = `translate3d(${cx}px,${cy + bob}px,0)`;
-  spin.style.transform = `rotateX(${14 + Math.sin(t / 700) * 8}deg) rotateY(${flip - 18}deg)`;
+  cur.style.transform = `translate3d(${cx}px,${cy + Math.sin(t / 500) * 3}px,0)`;
+  spin.style.transform = `rotateX(14deg) rotateY(${flip - 24}deg)`;
   const pr = playing?.el.getBoundingClientRect();
   cur.style.opacity = pr && pr.bottom > 0 && pr.top < innerHeight ? 0 : 1;
   requestAnimationFrame(tick);
